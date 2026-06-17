@@ -1,0 +1,43 @@
+import { createReactive } from "./index";
+class SmokeContainer {
+    constructor() {
+        this.innerHTML = "";
+        this.listeners = new Map();
+    }
+    addEventListener(eventName, listener) {
+        const listeners = this.listeners.get(eventName) ?? new Set();
+        listeners.add(listener);
+        this.listeners.set(eventName, listeners);
+    }
+    removeEventListener(eventName, listener) {
+        this.listeners.get(eventName)?.delete(listener);
+    }
+}
+const counter = {
+    name: "SmokeCounter",
+    state: {
+        count: 0,
+        label: "Count: 0"
+    },
+    actions: {
+        increment: (state) => {
+            const count = state.count + 1;
+            return {
+                count,
+                label: `Count: ${count}`
+            };
+        }
+    },
+    render: (state) => `<button data-obix-action="increment">${state.label}</button>`
+};
+const container = new SmokeContainer();
+const reactive = createReactive(counter, container);
+reactive.dispatch("increment");
+if (reactive.state.count !== 1) {
+    throw new Error(`Expected count to be 1, received ${reactive.state.count}.`);
+}
+if (!container.innerHTML.includes("Count: 1")) {
+    throw new Error(`Expected rendered HTML to include Count: 1, received ${container.innerHTML}.`);
+}
+console.log("obix-reactive smoke check passed");
+//# sourceMappingURL=smoke.js.map

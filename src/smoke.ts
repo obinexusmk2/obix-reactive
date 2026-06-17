@@ -1,4 +1,8 @@
-import { createReactive, type ObixComponent } from "./index";
+import {
+  createReactive,
+  type ObixComponent,
+  type ReactiveEvent
+} from "./index";
 
 interface CounterState {
   count: number;
@@ -7,15 +11,15 @@ interface CounterState {
 
 class SmokeContainer {
   innerHTML = "";
-  private listeners = new Map<string, Set<(event: { type: string; target?: unknown }) => void>>();
+  private listeners = new Map<string, Set<(event: ReactiveEvent) => void>>();
 
-  addEventListener(eventName: string, listener: (event: { type: string; target?: unknown }) => void): void {
+  addEventListener(eventName: string, listener: (event: ReactiveEvent) => void): void {
     const listeners = this.listeners.get(eventName) ?? new Set();
     listeners.add(listener);
     this.listeners.set(eventName, listeners);
   }
 
-  removeEventListener(eventName: string, listener: (event: { type: string; target?: unknown }) => void): void {
+  removeEventListener(eventName: string, listener: (event: ReactiveEvent) => void): void {
     this.listeners.get(eventName)?.delete(listener);
   }
 }
