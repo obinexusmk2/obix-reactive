@@ -1,0 +1,60 @@
+{
+  "name": "@obinexusltd/obix-reactive",
+  "version": "0.1.0",
+  "description": "Reactive rendering layer for OBIX with automatic DOM updates and subscription-based state management",
+  "license": "MIT",
+  "author": "Nnamdi Okpala <okpalan@protonmail.com>",
+  "homepage": "https://github.com/obinexusmk2/obix-reactive",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/obinexusmk2/obix-reactive.git"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "require": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@obinexusltd/obix": "^0.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "~5.4.0",
+    "vitest": "^1.0.0"
+  },
+  "keywords": [
+    "obix",
+    "reactive",
+    "ui",
+    "dom",
+    "rendering",
+    "accessibility",
+    "wcag",
+    "a11y",
+    "data-oriented",
+    "framework-agnostic",
+    "vanilla-js",
+    "htmx",
+    "ssr"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
