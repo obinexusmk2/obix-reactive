@@ -27,9 +27,11 @@
   "scripts": {
     "build": "tsc",
     "test": "vitest run",
+    "test:unit": "vitest run src/__tests__/index.test.ts",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "smoke": "tsx src/smoke.ts",
+    "verify": "npm run build && npm run test:unit && npm run smoke",
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {

@@ -110,13 +110,26 @@ Run the Vitest suite with:
 npm test
 ```
 
+Run the focused unit test file with:
+
+```bash
+npm run test:unit
+```
+
 Vitest files import `describe`, `it`, and `expect` from `vitest`, so they should
-not be executed directly with `tsx`. For a direct executable check, use:
+not be executed directly with `tsx` or `npx .\src\__tests__\index.test.ts`.
+For a direct executable check, use:
 
 ```bash
 npm run smoke
 # or
 npx tsx src/smoke.ts
+```
+
+Run the package build, focused tests, and smoke check together with:
+
+```bash
+npm run verify
 ```
 
 ## Server Rendering
