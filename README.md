@@ -102,6 +102,23 @@ The returned controller exposes:
 - `undo()`: restore the previous revision
 - `destroy()`: cleanup subscriptions, listeners, and lifecycle state
 
+## Testing
+
+Run the Vitest suite with:
+
+```bash
+npm test
+```
+
+Vitest files import `describe`, `it`, and `expect` from `vitest`, so they should
+not be executed directly with `tsx`. For a direct executable check, use:
+
+```bash
+npm run smoke
+# or
+npx tsx src/smoke.ts
+```
+
 ## Server Rendering
 
 No DOM is required until `mount` or `hydrate` is called.
