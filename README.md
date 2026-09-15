@@ -1,4 +1,4 @@
-# @obinexusltd/obix-reactive
+# @obinexusltd/obix-core-reactive
 
 Reactive rendering for OBIX components.
 
@@ -9,13 +9,13 @@ notify subscribers, and update the mounted DOM automatically.
 ## Install
 
 ```bash
-npm install @obinexusltd/obix-reactive @obinexusltd/obix
+npm install @obinexusltd/obix-core-reactive @obinexusltd/obix
 ```
 
 ## Quick Start
 
 ```ts
-import { createReactive } from "@obinexusltd/obix-reactive";
+import { createReactive } from "@obinexusltd/obix-core-reactive";
 import { createButton } from "@obinexusltd/obix";
 
 const button = createButton({ label: "Click" });
@@ -143,7 +143,7 @@ const html = reactive.render();
 
 ## Design Notes
 
-`@obinexusltd/obix-reactive` is the standalone reactive layer described in the
+`@obinexusltd/obix-core-reactive` is the standalone reactive layer described in the
 OBIX bottleneck documentation. It does not replace the component runtime or JSX
 adapter. It sits at the application boundary and turns OBIX's plain data
 components into interactive UI without React, Vue, or Svelte.

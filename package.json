@@ -1,14 +1,14 @@
 {
-  "name": "@obinexusltd/obix-reactive",
+  "name": "@obinexusltd/obix-core-reactive",
   "version": "0.1.0",
   "description": "Reactive rendering layer for OBIX with automatic DOM updates and subscription-based state management",
   "license": "MIT",
   "author": "Nnamdi Okpala <okpalan@protonmail.com>",
   "type": "module",
-  "homepage": "https://github.com/obinexusmk2/obix-reactive",
+  "homepage": "https://github.com/obinexusmk2/obix-core-reactive",
   "repository": {
     "type": "git",
-    "url": "https://github.com/obinexusmk2/obix-reactive.git"
+    "url": "https://github.com/obinexusmk2/obix-core-reactive.git"
   },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -33,9 +33,6 @@
     "smoke": "tsx src/smoke.ts",
     "verify": "npm run build && npm run test:unit && npm run smoke",
     "typecheck": "tsc --noEmit"
-  },
-  "peerDependencies": {
-    "@obinexusltd/obix": "^0.1.0"
   },
   "devDependencies": {
     "@types/node": "^20.0.0",
