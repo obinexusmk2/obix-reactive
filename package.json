@@ -58,6 +58,9 @@
   "engines": {
     "node": ">=18.0.0"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "allowScripts": {
     "esbuild@0.21.5": true,
     "esbuild@0.28.1": true,
